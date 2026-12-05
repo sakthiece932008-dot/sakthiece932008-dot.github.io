@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sakthi S | Aspiring Embedded Systems Engineer</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .custom-glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dark .custom-glass {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .gradient-hero-badge {
+      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+    .pulse-glow {
+      animation: pulseGlow 4s infinite ease-in-out;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+    }
+
+    /* admin / repos / certificates */
+    :root{--bd:rgba(100,116,139,.25);--fg:#0f172a;--mut:#64748b;--pn:#fff}
+    .dark{--fg:#e2e8f0;--mut:#94a3b8;--pn:#0f172a}
+    .muted{color:var(--mut)}
+    .btn{padding:6px 12px;border-radius:10px;border:1px solid var(--bd);font-size:.8rem;font-weight:600;cursor:pointer;color:var(--fg);background:transparent}
+    .btn.glow{background:#4f46e5;color:#fff;border-color:#4f46e5}.btn.del{color:#e11d48}
+    .repo{border:1px solid var(--bd);border-radius:14px;margin:10px 0;background:var(--pn);text-align:left}
+    .repo summary{cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .repo summary b{color:#6366f1}.repo .desc{flex-basis:100%;color:var(--mut);font-size:.85rem}
+    .repo .tag{font-size:.7rem;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
+    .repo a.link-light{font-size:.8rem;color:#6366f1;margin-left:auto}
+    .readme{padding:4px 16px 14px;overflow-x:auto;line-height:1.55;font-size:.88rem}.readme img{max-width:100%}.readme a{color:#6366f1}.readme pre{background:rgba(100,116,139,.15);padding:10px;border-radius:8px;overflow-x:auto}
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,.75);z-index:60;display:flex;align-items:center;justify-content:center;padding:14px}.modal[hidden]{display:none}
+    #lightbox img{max-width:100%;max-height:100%;border-radius:10px}
+    .panel{position:relative;background:var(--pn);color:var(--fg);border:1px solid var(--bd);border-radius:18px;padding:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto;text-align:left}
+    .panel .x{position:absolute;top:6px;right:12px;background:none;border:0;color:var(--fg);font-size:1.8rem}
+    .panel h3{font-weight:700;margin:16px 0 6px}
+    .panel input[type=text],.panel input[type=url],.panel select{width:100%;background:transparent;border:1px solid var(--bd);border-radius:10px;padding:8px;margin:4px 0;color:var(--fg)}
+    .panel label.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}
+    .panel button.btn{margin:6px 6px 6px 0}
+  </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <header class="sticky top-0 z-50 custom-glass border-b border-slate-200/80 dark:border-slate-800/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Identity -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl gradient-hero-badge flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+          S
+        </div>
+        <div>
+          <span class="font-bold text-base tracking-tight block leading-tight text-slate-900 dark:text-white">
+            Sakthi S
+          </span>
+          <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono tracking-wider uppercase block">
+            Student &bull; Aspiring Embedded Systems Engineer
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">About</a>
+        <a href="#skills" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Skills</a>
+        <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Projects</a>
+        <a href="#experience" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Experience</a>
+        <a href="#certificates" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Credentials</a>
+        <a href="#resume" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Resume</a>
+        <a href="#contact" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium shadow-sm transition">Contact</a>
+      </nav>
+
+      <!-- Action Items: Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-amber-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center text-sm" title="Toggle Theme" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <button id="mobileNavToggle" onclick="toggleMobileNav()" class="md:hidden p-2 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center text-sm" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileDropdown" class="hidden md:hidden px-4 pt-2 pb-5 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 space-y-2 text-sm">
+      <a href="#about" onclick="toggleMobileNav()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">About Me</a>
+      <a href="#skills" onclick="toggleMobileNav()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">Technical Skills</a>
+      <a href="#projects" onclick="toggleMobileNav()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">Projects</a>
+      <a href="#experience" onclick="toggleMobileNav()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">Experience &amp; Internships</a>
+      <a href="#certificates" onclick="toggleMobileNav()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">Credentials (20+)</a>
+      <a href="#resume" onclick="toggleMobileNav()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">Resume</a>
+      <a href="#contact" onclick="toggleMobileNav()" class="block py-2.5 px-3 rounded-xl bg-indigo-600 text-white font-medium text-center shadow-md">Get in Touch</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <section id="hero" class="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+      <!-- Ambient Glow Highlights -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/3 right-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        
+        <div id="profile-pic" style="user-select:none;-webkit-user-select:none;-webkit-touch-callout:none" class="relative w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden gradient-hero-badge flex items-center justify-center text-4xl font-extrabold text-white shadow-xl ring-4 ring-white/60 dark:ring-slate-800"><span>S</span><img src="assets/images/profile.jpg" alt="Sakthi S" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"></div>
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-6 shadow-sm">
+          <i class="fa-solid fa-microchip text-indigo-500"></i>
+          <span>Student &bull; Aspiring Embedded Systems Engineer</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 leading-tight">
+          Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500">Sakthi S</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-8 font-normal leading-relaxed">
+          Second-year Electronics &amp; Communication Engineering student at V.S.B. Engineering College, building multi-sensor ESP32/Arduino IoT architectures, sensor fusion pipelines, and hardware-integrated systems.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm transition shadow-lg shadow-indigo-500/25 flex items-center gap-2">
+            <i class="fa-solid fa-code-fork"></i>
+            <span>Explore Projects</span>
+          </a>
+          <a href="#resume" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-slate-800 dark:text-slate-200 font-medium text-sm transition shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-file-lines text-indigo-500"></i>
+            <span>View Resume</span>
+          </a>
+          <a href="#certificates" class="px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-medium text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-award text-amber-500"></i>
+            <span>View Credentials</span>
+          </a>
+        </div>
+
+        <!-- Direct Social & Contact Channels (Real Links) -->
+        <div class="flex items-center justify-center gap-4 text-slate-600 dark:text-slate-400 text-base">
+          <!-- Direct GitHub Link -->
+          <a href="https://github.com/sakthiece932008-dot" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-400 transition shadow-sm" title="GitHub: sakthiece932008-dot">
+            <i class="fa-brands fa-github text-lg"></i>
+          </a>
+          <!-- Direct LinkedIn Link -->
+          <a href="https://linkedin.com/in/sakthi-saravanan" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition shadow-sm" title="LinkedIn: sakthi-saravanan">
+            <i class="fa-brands fa-linkedin-in text-lg"></i>
+          </a>
+          <!-- Direct Email Link -->
+          <a href="mailto:sakthiece932008@gmail.com" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-400 transition shadow-sm" title="Email: sakthiece932008@gmail.com">
+            <i class="fa-solid fa-envelope text-lg"></i>
+          </a>
+          <!-- Direct Phone Link -->
+          <a href="tel:+919442775132" class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-400 transition shadow-sm" title="Call: +91 94427 75132">
+            <i class="fa-solid fa-phone text-lg"></i>
+          </a>
+        </div>
+
+        <!-- Metric Summary Cards -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
+          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 backdrop-blur text-center shadow-sm">
+            <span class="block text-2xl font-bold text-indigo-600 dark:text-indigo-400">B.E. ECE</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">V.S.B. Eng. College</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 backdrop-blur text-center shadow-sm">
+            <span class="block text-2xl font-bold text-cyan-600 dark:text-cyan-400">8+</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Engineered Projects</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 backdrop-blur text-center shadow-sm">
+            <span class="block text-2xl font-bold text-purple-600 dark:text-purple-400">26</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Verified Credentials</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 backdrop-blur text-center shadow-sm">
+            <span class="block text-2xl font-bold text-emerald-600 dark:text-emerald-400">13,758</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">TCS CodeVita Rank</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-16 bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Profile &amp; Background</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">About Me</h2>
+          <div class="w-12 h-1 bg-indigo-600 mx-auto mt-2.5 rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative w-60 h-60 rounded-3xl overflow-hidden p-1 bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 shadow-xl">
+              <div class="w-full h-full bg-slate-900 rounded-[22px] flex flex-col items-center justify-center p-6 text-center text-white">
+                <i class="fa-solid fa-microchip text-4xl text-cyan-400 mb-2"></i>
+                <h3 class="font-bold text-lg">Sakthi S</h3>
+                <p class="text-xs text-slate-400 mt-1">Rasipuram, Namakkal, Tamil Nadu</p>
+                <div class="mt-3 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-mono border border-indigo-500/30">
+                  Student &bull; Aspiring Embedded Engineer
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p>
+              I am a second-year <strong class="text-slate-900 dark:text-white">B.E. Electronics and Communication Engineering</strong> student at V.S.B. Engineering College, Karur (CGPA: 7.4). My focus centers on embedded systems, sensor interfacing, microcontrollers, and hardware-integrated software.
+            </p>
+            <p>
+              I have led engineering projects ranging from multi-sensor defense intelligence platforms (<strong class="text-slate-900 dark:text-white">Ceron OS</strong>) to speed-based intelligent streetlights using ESP32 and 3-tier PWM dimming via MOSFET driver circuits.
+            </p>
+            
+            <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                <span class="font-bold text-indigo-600 dark:text-indigo-400 block mb-1">
+                  <i class="fa-solid fa-graduation-cap"></i> Education
+                </span>
+                <span class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                  B.E. ECE (2025–Exp. 2029) &bull; V.S.B. Eng. College<br>
+                  Class XII CBSE: 74.8% (Samsidh SVBM)
+                </span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                <span class="font-bold text-cyan-600 dark:text-cyan-400 block mb-1">
+                  <i class="fa-solid fa-language"></i> Languages
+                </span>
+                <span class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                  Tamil (Native), English (Fluent),<br>
+                  Hindi (Read &amp; Write), Japanese (Basic)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Technical Stack</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Core Competencies</h2>
+          <div class="w-12 h-1 bg-indigo-600 mx-auto mt-2.5 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Programming -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Programming</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3">Languages &amp; Core Computer Science</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">C / Embedded C</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Python</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">C++</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">DSA &amp; OOP</span>
+            </div>
+          </div>
+
+          <!-- Embedded & IoT -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Embedded &amp; IoT</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3">Hardware, Sensors &amp; Microcontrollers</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">ESP32</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Arduino</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Raspberry Pi</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">GSM Modules</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">PWM / MOSFET</span>
+            </div>
+          </div>
+
+          <!-- AI & Software -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">AI &amp; Backend</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3">Pipelines &amp; Full-Stack Logic</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Flask (Python)</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">React.js</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">PostgreSQL</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Generative AI</span>
+            </div>
+          </div>
+
+          <!-- EDA & Systems -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">EDA &amp; Systems</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3">Circuit CAD &amp; Environment Tools</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Altium Designer</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Git &amp; GitHub</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Linux (Kali)</span>
+              <span class="px-2 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">Blynk / MQTT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-16 bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Engineering Work</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Featured Projects</h2>
+            <div class="w-12 h-1 bg-indigo-600 mt-2.5 rounded-full"></div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-1 bg-white dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs shadow-sm">
+            <button onclick="filterProjects('all')" class="proj-filter-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium" data-cat="all">All (8)</button>
+            <button onclick="filterProjects('embedded')" class="proj-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-500 font-medium" data-cat="embedded">Embedded &amp; IoT</button>
+            <button onclick="filterProjects('ai')" class="proj-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-500 font-medium" data-cat="ai">AI &amp; Defence</button>
+            <button onclick="filterProjects('systems')" class="proj-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-500 font-medium" data-cat="systems">OS &amp; Servers</button>
+          </div>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectsContainer">
+          
+          <!-- Project 1: Ceron OS -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="ai">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-indigo-600 dark:text-indigo-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-shield-halved text-indigo-500"></i>
+                  <span>Defence Intelligence Platform</span>
+                </span>
+                <span class="bg-indigo-50 dark:bg-indigo-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Team Leader (4)</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 transition">
+                Ceron OS – AI-Driven Defence Intelligence Platform
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                Defined product vision and system architecture for a modular platform fusing radar, RF, thermal/EO-IR and satellite data with human-in-the-loop workflows on a tactical dashboard.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Sensor Fusion</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">AI Pipelines</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Dashboard UI</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('Ceron OS – AI-Driven Defence Platform', 'Multi-sensor fusion engine integrating radar, RF, thermal/EO-IR and satellite feeds. Implements automated classification, tracking, threat assessment, and human-in-the-loop workflows on a modular dashboard.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-emerald-500 font-mono text-[11px]"><i class="fa-solid fa-circle-check"></i> Active Dev</span>
+            </div>
+          </div>
+
+          <!-- Project 2: Adaptive Street Lighting System -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="embedded">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-cyan-600 dark:text-cyan-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                  <span>Energy Optimization IoT</span>
+                </span>
+                <span class="bg-cyan-50 dark:bg-cyan-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Team Leader (3)</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 transition">
+                Adaptive Street Lighting System
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                Speed-based adaptive street light using ESP32, HC-SR04, and IR sensors. Implemented 3-tier PWM dimming (20% idle, 60% &lt;20km/h, 100% &gt;20km/h) via IRF520 MOSFET driver with LDR daylight cut-off, saving ~65% energy.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">ESP32</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">HC-SR04</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">IRF520 PWM</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Blynk IoT</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('Adaptive Street Lighting System', 'Vehicle speed detection with ultrasonic (HC-SR04) and IR sensors. 3-tier PWM dimming reduces baseline power by ~65%. Wi-Fi telemetry to Blynk/ThingSpeak generates instant fault and power alerts. Presented at V.S.B. Engineering College.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-emerald-500 font-mono text-[11px]"><i class="fa-solid fa-circle-check"></i> Presented</span>
+            </div>
+          </div>
+
+          <!-- Project 3: Black Box AI -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="embedded">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-rose-600 dark:text-rose-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
+                  <span>Automotive Safety</span>
+                </span>
+                <span class="bg-rose-50 dark:bg-rose-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Solo Project</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-rose-600 transition">
+                Black Box AI – Vehicle Accident Detection &amp; Alert
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                Autonomous vehicular black box measuring speed, GPS location, and collision impact. Upon impact confirmation, an onboard GSM module triggers SMS alerts containing GPS coordinates to pre-set emergency services.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Microcontroller</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">GSM Module</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Telemetry</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('Black Box AI – Accident Detection & Alert', 'Continuously records vehicle dynamic speed and impact data. Triggers automated emergency protocols via GSM messaging with precise GPS positioning.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-emerald-500 font-mono text-[11px]"><i class="fa-solid fa-circle-check"></i> Completed</span>
+            </div>
+          </div>
+
+          <!-- Project 4: DeepSea Vision -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="ai">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-blue-600 dark:text-blue-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-water text-cyan-500"></i>
+                  <span>Maritime AI Software</span>
+                </span>
+                <span class="bg-blue-50 dark:bg-blue-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Full Stack</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition">
+                DeepSea Vision – AI Underwater Image Enhancement
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                Software for maritime security featuring AI-based underwater image enhancement, filtering, and target detection with a multi-agent pipeline spanning acquisition, enhancement, classification, and report generation.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Python Flask</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">React.js</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">PostgreSQL</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Docker</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('DeepSea Vision', 'Full-stack maritime intelligence app combining React.js frontend, Flask REST APIs, and PostgreSQL database. Multi-agent processing improves degraded underwater visibility and identifies objects in real time.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-emerald-500 font-mono text-[11px]"><i class="fa-solid fa-circle-check"></i> Completed</span>
+            </div>
+          </div>
+
+          <!-- Project 5: Smart PDS Queue Predictor -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="embedded">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-amber-600 dark:text-amber-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-users text-amber-500"></i>
+                  <span>Crowd Analytics</span>
+                </span>
+                <span class="bg-amber-50 dark:bg-amber-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Solo Project</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-600 transition">
+                Smart PDS Queue Predictor
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                Designed an ESP32-based embedded device paired with Python queue-estimation algorithms to project waiting intervals and reduce crowd congestion at fair price ration distribution centers.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">ESP32</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Python Algorithm</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Arduino</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('Smart PDS Queue Predictor', 'Embedded sensor suite deployed at ration outlets feeding real-time customer throughput into Python predictive models to minimize wait times.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-emerald-500 font-mono text-[11px]"><i class="fa-solid fa-circle-check"></i> Completed</span>
+            </div>
+          </div>
+
+          <!-- Project 6: Multilingual Book Reader -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="ai">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-purple-600 dark:text-purple-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-book-open text-purple-500"></i>
+                  <span>Natural Language AI</span>
+                </span>
+                <span class="bg-purple-50 dark:bg-purple-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Solo Project</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-purple-600 transition">
+                Multilingual Book Reader &amp; Translator
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                AI-integrated application accepting PDF/e-publication files, reading texts aloud fluently with live translation into native regional dialects as well as global languages.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Python</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">TTS Synthesis</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">NMT APIs</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('Multilingual Book Reader', 'Integrates neural machine translation and speech synthesis pipelines to translate documents on the fly and produce natural-sounding voice readouts.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-emerald-500 font-mono text-[11px]"><i class="fa-solid fa-circle-check"></i> Completed</span>
+            </div>
+          </div>
+
+          <!-- Project 7: Nexora OS -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="systems">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-terminal text-emerald-500"></i>
+                  <span>Operating Systems Research</span>
+                </span>
+                <span class="bg-emerald-50 dark:bg-emerald-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Linux Kernel</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 transition">
+                Nexora OS – Unified Developer &amp; Security OS
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                Development of a custom distribution combining intuitive desktop interfaces from Ubuntu and macOS with defensive and offensive security tools ported from Kali, BlackArch, and Parrot.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Linux Kernel</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Security Tools</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">SysAdmin</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('Nexora OS', 'Research into kernel modularity, container sandboxing, and security audit toolchains merged into an accessible desktop environment.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-amber-500 font-mono text-[11px]"><i class="fa-solid fa-spinner"></i> In Progress</span>
+            </div>
+          </div>
+
+          <!-- Project 8: Phone-Based IoT Server -->
+          <div class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-category="systems">
+            <div class="p-6 flex-grow">
+              <div class="flex items-center justify-between text-xs text-indigo-600 dark:text-indigo-400 font-mono mb-2">
+                <span class="flex items-center gap-1.5 font-semibold">
+                  <i class="fa-solid fa-server text-indigo-500"></i>
+                  <span>Self-Hosted Infrastructure</span>
+                </span>
+                <span class="bg-indigo-50 dark:bg-indigo-950/70 px-2 py-0.5 rounded text-[11px] font-semibold">Edge Server</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 transition">
+                Phone-Based Personal IoT Server
+              </h3>
+              <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                Repurposing Android mobile hardware into a lightweight, self-hosted Linux server to coordinate local IoT sensor clusters and databases without third-party cloud dependence.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Android Kernel</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">Edge Computing</span>
+                <span class="text-[11px] px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-slate-600 dark:text-slate-400 font-mono">MQTT</span>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <button onclick="openModal('Phone-Based Personal IoT Server', 'Converts ARM-based mobile devices into 24/7 low-power local servers for home automation, MQTT message routing, and local telemetry storage.')" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                View Specifications &rarr;
+              </button>
+              <span class="text-amber-500 font-mono text-[11px]"><i class="fa-solid fa-spinner"></i> In Progress</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="repos" class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Open Source</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">GitHub Repositories</h2>
+          <div class="w-12 h-1 bg-indigo-600 mx-auto mt-2.5 rounded-full"></div>
+        </div>
+        <div id="repo-list" class="muted text-center text-sm">Loading…</div>
+      </div>
+    </section>
+
+    <section id="experience" class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Milestones</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Internships &amp; Experience</h2>
+          <div class="w-12 h-1 bg-indigo-600 mx-auto mt-2.5 rounded-full"></div>
+        </div>
+
+        <div class="relative border-l-2 border-indigo-200 dark:border-indigo-900 ml-4 md:ml-6 space-y-8 pl-6">
+          
+          <!-- Internship 1: Pegasystems -->
+          <div class="relative group">
+            <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-100 dark:ring-indigo-950"></div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">Low-Code &amp; Workflow Automation Intern</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-medium">Aug 2026 – Sep 2026</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-mono">Pegasystems Worldwide India Pvt. Ltd. (with SmartBridge) &bull; 60 Hours</p>
+              <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Completed 60 hours of industry-integrated learning in workflow automation and low-code enterprise tools; developed real-world enterprise automation prototypes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Internship 2: TNPL -->
+          <div class="relative group">
+            <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-cyan-100 dark:ring-cyan-950"></div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">Summer Industrial Automation Intern</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 font-medium">Jun 2026</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-mono">Tamil Nadu Newsprint and Papers Limited (TNPL), Kagithapuram, Karur</p>
+              <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Completed a 15-day industrial internship gaining exposure to large-scale paper manufacturing, sensor control loops, process automation, and equipment monitoring.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="py-16 bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/60 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Verified Credentials</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1"><span id="cert-count">26</span> Professional Certifications</h2>
+          <div class="w-12 h-1 bg-indigo-600 mx-auto mt-2.5 rounded-full"></div>
+          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-xl mx-auto mt-3">
+            Verified course completions including HackerRank, Linux Foundation, Altium Education, HP LIFE, Infosys Springboard, and NASA ARSET.
+          </p>
+
+          <!-- Category Filter Bar -->
+          <div class="mt-6 flex flex-wrap justify-center gap-1.5 text-xs">
+            <button onclick="filterCerts('all')" class="cert-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-medium" data-filter="all">All Domains</button>
+            <button onclick="filterCerts('embedded')" class="cert-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-indigo-500 font-medium" data-filter="embedded">Embedded &amp; Electronics</button>
+            <button onclick="filterCerts('programming')" class="cert-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-indigo-500 font-medium" data-filter="programming">Programming &amp; DB</button>
+            <button onclick="filterCerts('ai')" class="cert-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-indigo-500 font-medium" data-filter="ai">AI &amp; Data Science</button>
+            <button onclick="filterCerts('cloud')" class="cert-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-indigo-500 font-medium" data-filter="cloud">Cloud &amp; Security</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="certificatesContainer">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Curriculum Vitae</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Interactive Resume</h2>
+          <div class="w-12 h-1 bg-indigo-600 mx-auto mt-2.5 rounded-full"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-lg">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">SAKTHI S</h1>
+              <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">
+                Student &bull; Aspiring Embedded Systems Engineer &bull; IoT &bull; AI
+              </p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400 mt-2 font-mono">
+                <a href="tel:+919442775132" class="hover:text-indigo-500"><i class="fa-solid fa-phone text-indigo-500 mr-1"></i> +91 94427 75132</a>
+                <a href="mailto:sakthiece932008@gmail.com" class="hover:text-indigo-500"><i class="fa-solid fa-envelope text-indigo-500 mr-1"></i> sakthiece932008@gmail.com</a>
+                <a href="https://linkedin.com/in/sakthi-saravanan" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500"><i class="fa-brands fa-linkedin text-indigo-500 mr-1"></i> linkedin.com/in/sakthi-saravanan</a>
+                <a href="https://github.com/sakthiece932008-dot" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500"><i class="fa-brands fa-github text-indigo-500 mr-1"></i> sakthiece932008-dot</a>
+                <span><i class="fa-solid fa-location-dot text-indigo-500 mr-1"></i> Rasipuram, Tamil Nadu 637408</span>
+              </div>
+            </div>
+            
+            <div class="no-print flex flex-wrap gap-2">
+              <a id="resume-btn" href="#resume" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow flex items-center gap-2"><i class="fa-solid fa-download"></i><span>Download PDF</span></a>
+              <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow flex items-center gap-2">
+                <i class="fa-solid fa-print"></i>
+                <span>Print / Save PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="mt-6 space-y-6 text-sm">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Professional Summary</h3>
+              <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-xs sm:text-sm">
+                Second-year B.E. Electronics and Communication Engineering student with hands-on experience across embedded systems and hardware-integrated software: ESP32/Arduino-based IoT systems with sensor interfacing and GSM communication, paired with Python and Flask. Led teams on a multi-sensor AI defence intelligence platform and an adaptive street lighting system. HackerRank Software Engineer certified and TCS CodeVita Season 13 participant (Global Rank 13,758). Seeking Embedded Systems, IoT, or Electronics Engineering internships.
+              </p>
+            </div>
+
+            <!-- Education -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 font-mono">Education</h3>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h4 class="font-bold text-slate-900 dark:text-white">B.E. Electronics and Communication Engineering</h4>
+                      <p class="text-xs text-slate-500">V.S.B. Engineering College, Karur, Tamil Nadu &bull; CGPA: 7.4 / 10.0</p>
+                    </div>
+                    <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">2025 – Exp. 2029</span>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h4 class="font-bold text-slate-900 dark:text-white">Class XII, CBSE (PCMC)</h4>
+                      <p class="text-xs text-slate-500">Samsidh SVBM Senior Secondary School, Rasipuram &bull; 74.8%</p>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">2025</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Technical Competencies -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 font-mono">Key Competencies</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <strong class="text-slate-900 dark:text-white block mb-1">Languages &amp; Core</strong>
+                  <span class="text-slate-600 dark:text-slate-400">C, Embedded C, Python, C++, Java (basics), DSA, OOP</span>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <strong class="text-slate-900 dark:text-white block mb-1">Hardware &amp; IoT</strong>
+                  <span class="text-slate-600 dark:text-slate-400">ESP32, Arduino, Raspberry Pi, HC-SR04, IR, LDR, GSM, IRF520 MOSFET, PWM</span>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <strong class="text-slate-900 dark:text-white block mb-1">AI &amp; Backend</strong>
+                  <span class="text-slate-600 dark:text-slate-400">Flask (Python), React.js, PostgreSQL, Generative AI, Image Enhancement</span>
+                </div>
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <strong class="text-slate-900 dark:text-white block mb-1">Tools &amp; EDA</strong>
+                  <span class="text-slate-600 dark:text-slate-400">Altium Designer, Docker, Git, GitHub, VS Code, Linux (Kali), Pega Platform</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="resume-embed" hidden class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 no-print"><iframe id="resume-frame" title="Resume (Google Drive)" loading="lazy" class="w-full h-[70vh] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white"></iframe></div>
+
+    <section id="contact" class="py-16 bg-slate-100/60 dark:bg-slate-900/40 border-t border-slate-200/60 dark:border-slate-800/80">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Communication</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">Get in Touch</h2>
+          <div class="w-12 h-1 bg-indigo-600 mx-auto mt-2.5 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <!-- Contact Channels -->
+          <div class="md:col-span-5 space-y-4">
+            
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition shadow-sm">
+              <a href="mailto:sakthiece932008@gmail.com" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 uppercase block">Email Address</span>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600">
+                    sakthiece932008@gmail.com
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 transition shadow-sm">
+              <a href="tel:+919442775132" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 uppercase block">Phone / Mobile</span>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-emerald-600">
+                    +91 94427 75132
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 transition shadow-sm">
+              <a href="https://linkedin.com/in/sakthi-saravanan" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 uppercase block">LinkedIn</span>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-blue-600">
+                    linkedin.com/in/sakthi-saravanan
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-400 transition shadow-sm">
+              <a href="https://github.com/sakthiece932008-dot" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                  <i class="fa-brands fa-github"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 uppercase block">GitHub</span>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600">
+                    sakthiece932008-dot
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 uppercase block">Location</span>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    Rasipuram, Namakkal, Tamil Nadu, 637408
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Contact Form with Direct Email Dispatch -->
+          <div class="md:col-span-7">
+            <form onsubmit="handleContactSubmit(event)" class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name</label>
+                <input type="text" id="contactName" required placeholder="John Doe" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 dark:text-white">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Email</label>
+                <input type="email" id="contactEmail" required placeholder="john@example.com" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 dark:text-white">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Message</label>
+                <textarea id="contactMessage" rows="4" required placeholder="Hello Sakthi, I would like to discuss an opportunity..." class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 dark:text-white"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Send Direct Inquiry to sakthiece932008@gmail.com</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-auto py-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4">
+      <p>&copy; <span id="currentYear"></span> Sakthi S &bull; Student &bull; Aspiring Embedded Systems Engineer</p>
+      <p class="mt-1 text-[11px] text-slate-400">sakthiece932008-dot.github.io</p>
+      <button id="admin-pill" class="btn mt-3" hidden>Admin</button>
+    </div>
+  </footer>
+
+  <div id="inspectorModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="modalTitle" class="font-bold text-slate-900 dark:text-white text-base">Detail Inspection</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="py-4">
+        <p id="modalBody" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div id="modalMeta" class="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-[11px] text-slate-500 font-mono">
+          Credential Status: Verified in verified archive
+        </div>
+      </div>
+      <div class="pt-3 flex justify-end">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium">
+          Close Inspection
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm">
+      <i class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toastMessage">Action completed successfully.</span>
+    </div>
+  </div>
+
+  <script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    });
+
+    /* Theme Toggle Logic */
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById('themeIcon');
+      if (document.documentElement.classList.contains('dark')) {
+        icon.className = 'fa-solid fa-sun';
+      } else {
+        icon.className = 'fa-solid fa-moon text-indigo-600';
+      }
+    }
+
+    /* Certificates Render & Filter Logic */
+    /* Project Filter Logic */
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.proj-filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.getAttribute('data-cat') === category) {
+          btn.className = 'proj-filter-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium';
+        } else {
+          btn.className = 'proj-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-500 font-medium';
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    /* Modal Inspection Controls */
+    function openModal(title, description) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = description;
+      const modal = document.getElementById('inspectorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('inspectorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMobileNav() {
+      const dropdown = document.getElementById('mobileDropdown');
+      const icon = document.getElementById('mobileMenuIcon');
+      dropdown.classList.toggle('hidden');
+      if (dropdown.classList.contains('hidden')) {
+        icon.className = 'fa-solid fa-bars';
+      } else {
+        icon.className = 'fa-solid fa-xmark';
+      }
+    }
+
+    /* Contact Form Submission Handling */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      const subject = encodeURIComponent(`Embedded Systems Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hi Sakthi,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nSent from your portfolio website.`);
+
+      triggerNotification('Opening mail client to send directly to sakthiece932008@gmail.com...');
+
+      setTimeout(() => {
+        window.location.href = `mailto:sakthiece932008@gmail.com?subject=${subject}&body=${body}`;
+      }, 350);
+
+      event.target.reset();
+    }
+
+    function triggerNotification(msg) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3800);
+    }
+  </script>
+  <div id="admin" class="modal no-print" hidden><div class="panel"><button id="admin-close" class="x" aria-label="Close">×</button><div id="admin-body"></div></div></div>
+  <div id="lightbox" class="modal" hidden><img alt=""></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

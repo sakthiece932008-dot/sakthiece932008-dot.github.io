@@ -1,0 +1,208 @@
+[
+ {
+  "title": "Software Engineer (Role Certification)",
+  "issuer": "HackerRank",
+  "date": "Sep 2026",
+  "file": "hackerrank-software-engineer.pdf",
+  "thumb": "thumbs/hackerrank-software-engineer.jpg",
+  "category": "programming"
+ },
+ {
+  "title": "Syntax and Structure of C – Simply C",
+  "issuer": "Microchip University",
+  "date": "Sep 2026",
+  "file": "microchip-simply-c.pdf",
+  "thumb": "thumbs/microchip-simply-c.jpg",
+  "category": "embedded"
+ },
+ {
+  "title": "PCB Basic Design Course",
+  "issuer": "Altium Education",
+  "date": "Sep 2026",
+  "file": "altium-pcb-basic-design.pdf",
+  "thumb": "thumbs/altium-pcb-basic-design.jpg",
+  "category": "embedded"
+ },
+ {
+  "title": "Fundamentals of Remote Sensing",
+  "issuer": "NASA ARSET",
+  "date": "Sep 2026",
+  "file": "nasa-arset-remote-sensing.pdf",
+  "thumb": "thumbs/nasa-arset-remote-sensing.jpg",
+  "category": "embedded"
+ },
+ {
+  "title": "National Internship Program (60 hrs)",
+  "issuer": "Pegasystems × SmartBridge",
+  "date": "Aug–Sep 2026",
+  "file": "pegasystems-national-internship.pdf",
+  "thumb": "thumbs/pegasystems-national-internship.jpg",
+  "category": "cloud"
+ },
+ {
+  "title": "Adobe University Hackathon – Participation",
+  "issuer": "Adobe × Unstop",
+  "date": "Aug 2026",
+  "file": "adobe-university-hackathon.pdf",
+  "thumb": "thumbs/adobe-university-hackathon.jpg",
+  "category": "programming"
+ },
+ {
+  "title": "Top 10 AI Tools Every Student Must Know",
+  "issuer": "Edwyna Technologies",
+  "date": "Jul 2026",
+  "file": "edwyna-top-10-ai-tools.pdf",
+  "thumb": "thumbs/edwyna-top-10-ai-tools.jpg",
+  "category": "ai"
+ },
+ {
+  "title": "AI for Business Professionals",
+  "issuer": "HP LIFE",
+  "date": "Jul 2026",
+  "file": "hp-life-ai-business.pdf",
+  "thumb": "thumbs/hp-life-ai-business.jpg",
+  "category": "ai"
+ },
+ {
+  "title": "Business Email",
+  "issuer": "HP LIFE",
+  "date": "Jul 2026",
+  "file": "hp-life-business-email.pdf",
+  "thumb": "thumbs/hp-life-business-email.jpg",
+  "category": "cloud"
+ },
+ {
+  "title": "Design Thinking",
+  "issuer": "HP LIFE",
+  "date": "Jul 2026",
+  "file": "hp-life-design-thinking.pdf",
+  "thumb": "thumbs/hp-life-design-thinking.jpg",
+  "category": "cloud"
+ },
+ {
+  "title": "LFD116: Software Engineering Basics for Embedded Systems",
+  "issuer": "The Linux Foundation",
+  "date": "Jul 2026",
+  "file": "linux-foundation-lfd116.pdf",
+  "thumb": "thumbs/linux-foundation-lfd116.jpg",
+  "category": "embedded"
+ },
+ {
+  "title": "Raspberry Pi Course",
+  "issuer": "Infosys Springboard",
+  "date": "Jul 2026",
+  "file": "infosys-raspberry-pi.pdf",
+  "thumb": "thumbs/infosys-raspberry-pi.jpg",
+  "category": "embedded"
+ },
+ {
+  "title": "Basics of Python",
+  "issuer": "Infosys Springboard",
+  "date": "Jul 2026",
+  "file": "infosys-python-basics.pdf",
+  "thumb": "thumbs/infosys-python-basics.jpg",
+  "category": "programming"
+ },
+ {
+  "title": "Data Structures & Algorithms in Python",
+  "issuer": "Infosys Springboard",
+  "date": "Jul 2026",
+  "file": "infosys-dsa-python.pdf",
+  "thumb": "thumbs/infosys-dsa-python.jpg",
+  "category": "programming"
+ },
+ {
+  "title": "Relational Database Management System (RDBMS)",
+  "issuer": "Infosys Springboard",
+  "date": "Jul 2026",
+  "file": "infosys-rdbms.pdf",
+  "thumb": "thumbs/infosys-rdbms.jpg",
+  "category": "programming"
+ },
+ {
+  "title": "AI Tools & ChatGPT Workshop",
+  "issuer": "be10x",
+  "date": "May 2026",
+  "file": "be10x-ai-tools-chatgpt.pdf",
+  "thumb": "thumbs/be10x-ai-tools-chatgpt.jpg",
+  "category": "ai"
+ },
+ {
+  "title": "TCS CodeVita Season 13 – Global Rank 13,758",
+  "issuer": "TCS",
+  "date": "2026",
+  "file": "tcs-codevita-13.pdf",
+  "thumb": "thumbs/tcs-codevita-13.jpg",
+  "category": "programming"
+ },
+ {
+  "title": "Generative AI Mastermind",
+  "issuer": "Outskill",
+  "file": "outskill-genai-mastermind.pdf",
+  "thumb": "thumbs/outskill-genai-mastermind.jpg",
+  "category": "ai"
+ },
+ {
+  "title": "HTML with AI",
+  "issuer": "Unstop",
+  "file": "unstop-html-with-ai.pdf",
+  "thumb": "thumbs/unstop-html-with-ai.jpg",
+  "category": "programming"
+ },
+ {
+  "title": "Introduction to Cybersecurity Awareness",
+  "issuer": "HP LIFE",
+  "date": "Mar 2026",
+  "file": "hp-life-cybersecurity.pdf",
+  "thumb": "thumbs/hp-life-cybersecurity.jpg",
+  "category": "cloud"
+ },
+ {
+  "title": "Introduction to Microsoft 365 and Cloud Concepts",
+  "issuer": "Infosys Springboard",
+  "date": "Mar 2026",
+  "file": "infosys-m365-cloud.pdf",
+  "thumb": "thumbs/infosys-m365-cloud.jpg",
+  "category": "cloud"
+ },
+ {
+  "title": "Introduction to Data Science",
+  "issuer": "Infosys Springboard",
+  "date": "Mar 2026",
+  "file": "infosys-data-science.pdf",
+  "thumb": "thumbs/infosys-data-science.jpg",
+  "category": "ai"
+ },
+ {
+  "title": "Introduction to Cloud Computing",
+  "issuer": "Infosys Springboard",
+  "date": "Feb 2026",
+  "file": "infosys-cloud-computing.pdf",
+  "thumb": "thumbs/infosys-cloud-computing.jpg",
+  "category": "cloud"
+ },
+ {
+  "title": "AI for Beginners",
+  "issuer": "HP LIFE",
+  "date": "Jan 2026",
+  "file": "hp-life-ai-beginners.pdf",
+  "thumb": "thumbs/hp-life-ai-beginners.jpg",
+  "category": "ai"
+ },
+ {
+  "title": "Introduction to Graphic Design with Photoshop",
+  "issuer": "Great Learning Academy",
+  "date": "Apr 2025",
+  "file": "great-learning-photoshop.pdf",
+  "thumb": "thumbs/great-learning-photoshop.jpg",
+  "category": "cloud"
+ },
+ {
+  "title": "Data Science & Analytics",
+  "issuer": "HP LIFE",
+  "date": "Nov 2024",
+  "file": "hp-life-data-science.pdf",
+  "thumb": "thumbs/hp-life-data-science.jpg",
+  "category": "ai"
+ }
+]
