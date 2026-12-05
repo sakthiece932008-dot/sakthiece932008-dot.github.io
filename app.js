@@ -139,9 +139,14 @@ function openAdmin() { $('#admin').hidden = false; renderAdmin(); }
 $('#admin-close').addEventListener('click', () => ($('#admin').hidden = true));
 $('#admin-pill').addEventListener('click', openAdmin);
 // Hidden owner entry: double-click / double-tap on the profile picture.
-// Visitors see nothing: the owner panel only opens after a verified Google sign-in as the owner.
+// GitHub enforces repository write access when the Firebase editor is unconfigured.
 let entering = false;
 async function ownerEntry() {
+  if (!CONFIG.firebase?.projectId) {
+    const owner = encodeURIComponent(CONFIG.githubUser);
+    window.location.assign(`https://github.com/${owner}/${owner}.github.io/upload/main`);
+    return;
+  }
   if (!fb || entering) return;
   if (state.isAdmin) return openAdmin();
   entering = true;
