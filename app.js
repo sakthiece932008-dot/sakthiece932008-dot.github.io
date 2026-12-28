@@ -138,31 +138,9 @@ $('#lightbox').addEventListener('click', () => ($('#lightbox').hidden = true));
 function openAdmin() { $('#admin').hidden = false; renderAdmin(); }
 $('#admin-close').addEventListener('click', () => ($('#admin').hidden = true));
 $('#admin-pill').addEventListener('click', openAdmin);
-// Hidden owner entry: double-click / double-tap on the profile picture.
-// GitHub enforces repository write access when the Firebase editor is unconfigured.
-let entering = false;
-async function ownerEntry() {
-  if (!CONFIG.firebase?.projectId) {
-    const owner = encodeURIComponent(CONFIG.githubUser);
-    window.location.assign(`https://github.com/${owner}/${owner}.github.io/upload/main`);
-    return;
-  }
-  if (!fb || entering) return;
-  if (state.isAdmin) return openAdmin();
-  entering = true;
-  try {
-    const r = await fb.au.signInWithPopup(fb.auth, new fb.au.GoogleAuthProvider());
-    const ok = r.user.emailVerified && r.user.email === CONFIG.adminEmail;
-    if (ok) { state.user = r.user; state.isAdmin = true; $('#admin-pill').hidden = false; openAdmin(); }
-    else await fb.au.signOut(fb.auth); // not the owner: silently sign out, show nothing
-  } catch (_) { /* popup closed or blocked: do nothing */ }
-  entering = false;
-}
-$('#profile-pic').addEventListener('dblclick', ownerEntry);
-(() => { // double-tap support for phones
-  let last = 0;
-  $('#profile-pic').addEventListener('touchend', (e) => { const n = Date.now(); if (n - last < 350) { e.preventDefault(); ownerEntry(); last = 0; } else last = n; });
-})();
+function ownerEntry() { window.location.assign('admin.html'); }
+document.querySelector('#profile-pic').addEventListener('dblclick', ownerEntry);
+document.querySelector('#profile-pic').addEventListener('touchend', (() => { let last = 0; return (event) => { const now = Date.now(); if (now - last < 350) { event.preventDefault(); ownerEntry(); last = 0; } else last = now; }; })());
 
 /* ---------- Owner-managed photo, skills, project visibility ---------- */
 function applyPhoto() {
