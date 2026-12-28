@@ -259,12 +259,6 @@ function shrink(file, max = 1000, q = 0.75) {
   await Promise.all([initFirebase(), loadStaticCerts()]);
   renderCerts(); renderResume();
   await loadRemoteData();
-  renderCerts(); renderResume(); applyPhoto(); renderSkills(); applyProjectVisibility();
-  await refreshStaticPhoto();
-  const profile = $('#profile-pic img');
-  if (profile) {
-    try { await profile.decode(); } catch (_) {}
-    profile.style.visibility = 'visible';
-  }
+  renderCerts(); renderResume(); renderSkills(); applyProjectVisibility();
   loadRepos();
 })();
