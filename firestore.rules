@@ -15,6 +15,18 @@ service cloud.firestore {
       allow read: if true;
       allow write: if owner();
     }
+    match /projects/{id} {
+      allow read: if true;
+      allow write: if owner();
+    }
+    match /portfolioFiles/{id} {
+      allow read: if true;
+      allow write: if owner();
+      match /chunks/{index} {
+        allow read: if true;
+        allow write: if owner();
+      }
+    }
     match /skills/{id} {
       allow read: if true;
       allow write: if owner();
