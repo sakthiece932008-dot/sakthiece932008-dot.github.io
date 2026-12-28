@@ -149,6 +149,19 @@ function applyPhoto() {
   if (!img) { img = document.createElement('img'); img.alt = 'Sakthi S'; img.className = 'absolute inset-0 w-full h-full object-cover'; box.appendChild(img); }
   img.src = state.photo;
 }
+
+async function refreshStaticPhoto() {
+  if (state.photo) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${CONFIG.githubUser}/${CONFIG.githubUser}.github.io/contents/assets/images/profile.jpg`, { cache: 'no-store' });
+    if (!response.ok) return;
+    const file = await response.json();
+    const image = $('#profile-pic img');
+    if (image && file.sha && !state.photo) {
+      image.src = 'assets/images/profile.jpg?v=' + encodeURIComponent(file.sha);
+    }
+  } catch (_) { /* Keep the bundled photo when GitHub is unavailable. */ }
+}
 const SKILL_CARDS = ['Programming', 'Embedded & IoT', 'AI & Software', 'Tools'];
 function renderSkills() {
   const cards = document.querySelectorAll('#skills .grid > div');
@@ -247,5 +260,6 @@ function shrink(file, max = 1000, q = 0.75) {
   renderCerts(); renderResume();
   await loadRemoteData();
   renderCerts(); renderResume(); applyPhoto(); renderSkills(); applyProjectVisibility();
+  refreshStaticPhoto();
   loadRepos();
 })();
