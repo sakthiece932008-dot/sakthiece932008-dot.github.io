@@ -1,3 +1,4 @@
+import { setupExperience } from './experience.js?v=1';
 import { setupPhotoCrop } from './photo-crop.js?v=drag-1';
 import { CONFIG } from './config.js';
 
@@ -128,6 +129,7 @@ export function setupEditor(db, fs, isOwner) {
     finally { button.disabled = false; }
   };
   setupPhotoCrop(isOwner);
+  setupExperience(db, fs, isOwner);
   const resume = element('section');
   resume.className = 'card';
   resume.innerHTML = '<h2>Upload résumé PDF</h2><input id="resume-file" type="file" accept="application/pdf"><button id="resume-upload" type="button">Publish résumé</button>';
