@@ -1,164 +1,120 @@
-const repo = 'sakthiece932008-dot/sakthiece932008-dot.github.io';
-const api = 'https://api.github.com';
+import { CONFIG } from './config.js';
+
 const $ = (selector) => document.querySelector(selector);
-let token = '';
+const status = (message) => { $('#status').textContent = message; };
+const version = '10.14.1';
+let auth, db, firebaseAuth, firestore;
 
-function status(message) {
-  $('#status').textContent = message;
+function isOwner(user) {
+  return user?.emailVerified && user.email?.toLowerCase() === CONFIG.adminEmail.toLowerCase()
+    && user.providerData.some((provider) => provider.providerId === 'google.com');
 }
 
-async function request(path, options = {}) {
-  const response = await fetch(api + path, {
-    ...options,
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: 'Bearer ' + token,
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...options.headers
-    }
-  });
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || 'GitHub request failed (' + response.status + ')');
+async function initialize() {
+  if (!CONFIG.firebase?.apiKey || !CONFIG.firebase?.projectId) {
+    status('Google sign-in is awaiting Firebase configuration. See SETUP.md.');
+    return;
   }
-  return response.json();
-}
-
-function encodeBytes(bytes) {
-  let binary = '';
-  for (let i = 0; i < bytes.length; i += 8192) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-  }
-  return btoa(binary);
-}
-
-async function fileContent(file) {
-  if (!file || file.size > 10 * 1024 * 1024) throw new Error('Choose a file under 10 MB.');
-  return encodeBytes(new Uint8Array(await file.arrayBuffer()));
-}
-
-async function publishFiles(files, message, expectedHead) {
-  const base = '/repos/' + repo;
-  const head = await request(base + '/git/ref/heads/main');
-  if (expectedHead && head.object.sha !== expectedHead) throw new Error('Repository changed. Please retry.');
-  const commit = await request(base + '/git/commits/' + head.object.sha);
-  const entries = [];
-  for (const file of files) {
-    const blob = await request(base + '/git/blobs', {
-      method: 'POST',
-      body: JSON.stringify({ content: file.content, encoding: 'base64' })
-    });
-    entries.push({ path: file.path, mode: '100644', type: 'blob', sha: blob.sha });
-  }
-  const tree = await request(base + '/git/trees', {
-    method: 'POST',
-    body: JSON.stringify({ base_tree: commit.tree.sha, tree: entries })
-  });
-  const next = await request(base + '/git/commits', {
-    method: 'POST',
-    body: JSON.stringify({ message, tree: tree.sha, parents: [head.object.sha] })
-  });
-  await request(base + '/git/refs/heads/main', {
-    method: 'PATCH',
-    body: JSON.stringify({ sha: next.sha, force: false })
-  });
-  return next.sha;
-}
-
-function bindForm(selector, action) {
-  $(selector).addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const buttons = [...document.querySelectorAll('button')];
-    buttons.forEach((button) => { button.disabled = true; });
-    status('Working…');
-    try {
-      await action(form);
-    } catch (error) {
-      status(error.message);
-    } finally {
-      buttons.forEach((button) => { button.disabled = false; });
+  const base = 'https://www.gstatic.com/firebasejs/' + version;
+  const [app, au, fs] = await Promise.all([
+    import(base + '/firebase-app.js'),
+    import(base + '/firebase-auth.js'),
+    import(base + '/firebase-firestore.js')
+  ]);
+  firebaseAuth = au;
+  firestore = fs;
+  const instance = app.initializeApp(CONFIG.firebase);
+  auth = au.getAuth(instance);
+  db = fs.getFirestore(instance);
+  au.onAuthStateChanged(auth, async (user) => {
+    $('#panel').hidden = true;
+    $('#login').hidden = false;
+    if (!user) return;
+    if (!isOwner(user)) {
+      await au.signOut(auth);
+      status('This Google account does not have owner access.');
+      return;
     }
-  });
-}
-
-bindForm('#login', async () => {
-  token = $('#token').value.trim();
-  try {
-    const user = await request('/user');
-    const repository = await request('/repos/' + repo);
-    if (user.login.toLowerCase() !== 'sakthiece932008-dot' || !repository.permissions?.push) {
-      throw new Error('Sign in with Sakthi’s GitHub account and repository write access.');
-    }
-    $('#token').value = '';
-    $('#login').hidden = true;
+    $('#identity').textContent = 'Signed in as ' + user.email;
     $('#panel').hidden = false;
-    status('Signed in as ' + user.login);
-  } catch (error) {
-    token = '';
-    throw error;
-  }
-});
+    $('#login').hidden = true;
+    try {
+      const settings = await fs.getDoc(fs.doc(db, 'site', 'settings'));
+      if (settings.data()?.photo) $('#preview').src = settings.data().photo;
+      if (settings.data()?.resumeUrl) $('#resume').elements.url.value = settings.data().resumeUrl;
+    } catch (error) { status(error.message); }
+  });
+  $('#google').disabled = false;
+}
 
-$('#logout').addEventListener('click', () => {
-  token = '';
-  $('#panel').hidden = true;
-  $('#login').hidden = false;
+$('#google').onclick = async () => {
+  try {
+    const provider = new firebaseAuth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    await firebaseAuth.signInWithPopup(auth, provider);
+    status('');
+  } catch (error) { status(error.message); }
+};
+
+$('#logout').onclick = async () => {
+  await firebaseAuth.signOut(auth);
+  $('#preview').src = 'assets/images/profile.jpg';
   status('Signed out.');
-});
+};
 
-bindForm('#photo', async (form) => {
-  const file = form.querySelector('input').files[0];
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file?.type)) throw new Error('Choose a supported image.');
+async function shrink(file, maximum) {
+  if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    throw new Error('Choose a JPEG, PNG or WebP image.');
+  }
   const image = await createImageBitmap(file);
+  const scale = Math.min(1, maximum / Math.max(image.width, image.height));
   const canvas = document.createElement('canvas');
-  const scale = Math.min(1, 1400 / Math.max(image.width, image.height));
-  canvas.width = Math.round(image.width * scale);
-  canvas.height = Math.round(image.height * scale);
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
   canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
   image.close();
-  const content = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
-  await publishFiles([{ path: 'assets/images/profile.jpg', content }], 'Update portfolio profile photo');
+  const result = canvas.toDataURL('image/jpeg', 0.8);
+  if (result.length > 800000) throw new Error('Image is too large. Choose a smaller image.');
+  return result;
+}
+
+function bindForm(selector, save) {
+  $(selector).onsubmit = async (event) => {
+    event.preventDefault();
+    if (!isOwner(auth?.currentUser)) { status('Sign in as the owner first.'); return; }
+    const form = event.currentTarget;
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status('Saving…');
+    try {
+      await save(form);
+      status('Saved. The portfolio will display the updated content on refresh.');
+    } catch (error) { status('Could not save: ' + error.message); }
+    finally { button.disabled = false; }
+  };
+}
+
+bindForm('#photo', async (form) => {
+  const photo = await shrink(form.querySelector('input').files[0], 1200);
+  await firestore.setDoc(firestore.doc(db, 'site', 'settings'), { photo }, { merge: true });
+  $('#preview').src = photo;
   form.reset();
-  status('Photo committed. GitHub Pages will redeploy automatically.');
 });
 
 bindForm('#certificate', async (form) => {
   const data = new FormData(form);
-  const pdf = data.get('pdf');
-  if (pdf.type !== 'application/pdf' && !pdf.name.toLowerCase().endsWith('.pdf')) throw new Error('Choose a PDF.');
-  const id = crypto.randomUUID();
-  const base = 'assets/certificates/';
-  const entry = {
-    title: data.get('title').trim(),
-    issuer: data.get('issuer').trim(),
-    date: data.get('date').trim(),
-    category: data.get('category'),
-    file: id + '.pdf'
-  };
-  const files = [{ path: base + entry.file, content: await fileContent(pdf) }];
-  const thumb = data.get('thumb');
-  if (thumb?.size) {
-    if (!['image/jpeg', 'image/png'].includes(thumb.type)) throw new Error('Choose a JPEG or PNG preview.');
-    entry.thumb = 'thumbs/' + id + (thumb.type === 'image/png' ? '.png' : '.jpg');
-    files.push({ path: base + entry.thumb, content: await fileContent(thumb) });
-  }
-  const head = await request('/repos/' + repo + '/git/ref/heads/main');
-  const catalog = await request('/repos/' + repo + '/contents/' + base + 'certificates.json?ref=' + head.object.sha);
-  const bytes = Uint8Array.from(atob(catalog.content.replace(/\s/g, '')), (char) => char.charCodeAt(0));
-  const entries = JSON.parse(new TextDecoder().decode(bytes));
-  entries.unshift(entry);
-  files.push({ path: base + 'certificates.json', content: encodeBytes(new TextEncoder().encode(JSON.stringify(entries, null, 2))) });
-  await publishFiles(files, 'Add certificate: ' + entry.title, head.object.sha);
+  const image = await shrink(data.get('image'), 1000);
+  await firestore.addDoc(firestore.collection(db, 'certificates'), {
+    title: data.get('title').trim(), issuer: data.get('issuer').trim(),
+    date: data.get('date').trim(), category: data.get('category'), image, created: Date.now()
+  });
   form.reset();
-  status('Certificate committed. GitHub Pages will redeploy automatically.');
 });
 
-bindForm('#upload', async (form) => {
-  const file = form.querySelector('input[type=file]').files[0];
-  const name = form.elements.name.value;
-  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(name)) throw new Error('Choose a valid file name.');
-  await publishFiles([{ path: 'assets/uploads/' + name, content: await fileContent(file) }], 'Upload ' + name);
-  form.reset();
-  status('File committed to assets/uploads. GitHub Pages will redeploy automatically.');
+bindForm('#resume', async (form) => {
+  const url = new URL(form.elements.url.value);
+  if (url.protocol !== 'https:' || url.hostname !== 'drive.google.com') throw new Error('Enter a Google Drive HTTPS link.');
+  await firestore.setDoc(firestore.doc(db, 'site', 'settings'), { resumeUrl: url.href }, { merge: true });
 });
+
+initialize().catch((error) => status('Could not initialize sign-in: ' + error.message));
