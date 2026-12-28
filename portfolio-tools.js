@@ -1,4 +1,4 @@
-import { setupPhotoCrop } from './photo-crop.js';
+import { setupPhotoCrop } from './photo-crop.js?v=drag-1';
 import { CONFIG } from './config.js';
 
 const base = 'https://www.gstatic.com/firebasejs/10.14.1';
