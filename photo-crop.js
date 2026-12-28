@@ -46,6 +46,7 @@ export function setupPhotoCrop(isOwner) {
     resetFrame();
   }
   input.addEventListener('change', async () => {
+    cropped = '';
     const file = input.files[0];
     if (!file) return;
     try {
