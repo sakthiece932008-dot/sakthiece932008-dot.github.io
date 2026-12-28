@@ -3,60 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin Login | Sakthi S</title>
+  <meta name="robots" content="noindex">
+  <title>Admin Studio | Sakthi S</title>
   <style>
     * { box-sizing: border-box }
-    body { margin: 0; background: #101827; color: #e5e7eb; font: 16px system-ui, sans-serif }
-    main { max-width: 720px; margin: 40px auto; padding: 20px }
-    section, form { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px; margin: 16px 0 }
-    h1, h2 { margin-top: 0 }
-    label { display: block; margin: 12px 0 }
-    input, select, button { font: inherit; padding: 10px; border-radius: 8px; max-width: 100% }
-    input, select { display: block; width: 100%; margin-top: 6px; background: #0f172a; color: white; border: 1px solid #475569 }
-    button { border: 0; background: #38bdf8; color: #082f49; cursor: pointer; font-weight: 650 }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top left,#263858,#101827 55%); color: #e2e8f0; font: 16px system-ui,sans-serif }
+    main { max-width: 780px; margin: auto; padding: 32px 20px 64px }
+    a { color: #7dd3fc; text-decoration: none }
+    .card { background: #172235; border: 1px solid #34445d; border-radius: 22px; padding: 24px; margin-top: 20px; box-shadow: 0 12px 35px #0003 }
+    h1 { font-size: clamp(32px,6vw,48px); letter-spacing: -.04em; margin: 20px 0 8px }
+    h2 { margin: 0 0 12px; font-size: 22px }
+    p { line-height: 1.55; color: #bac8dc }
+    button,input,select { font: inherit; border-radius: 10px; padding: 11px 15px }
+    button { background: #7dd3fc; color: #10243a; border: 0; font-weight: 650; cursor: pointer }
     button:disabled { opacity: .55; cursor: wait }
-    a { color: #7dd3fc }
-    [hidden] { display: none !important }
+    input,select { display: block; width: 100%; margin: 6px 0 14px; background: #101827; color: #e2e8f0; border: 1px solid #475569 }
+    label { display: block; margin-top: 10px }
+    #preview { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #7dd3fc }
     #status { white-space: pre-wrap; overflow-wrap: anywhere }
-    p { line-height: 1.5 }
+    [hidden] { display: none !important }
   </style>
 </head>
 <body>
 <main>
   <a href="./">← Portfolio</a>
   <h1>Admin Login</h1>
-  <form id="login">
-    <p>Sign in with a GitHub fine-grained personal access token limited to this repository with Contents read and write permission. The token stays in memory until logout or refresh.</p>
-    <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a GitHub token ↗</a>
-    <label>GitHub token<input id="token" type="password" required autocomplete="off"></label>
-    <button>Sign in</button>
-  </form>
+  <p>Sakthi S · Portfolio management</p>
+  <section class="card" id="login">
+    <h2>Owner sign-in</h2>
+    <p>Continue with the Google account registered as the portfolio owner.</p>
+    <button id="google" disabled>Continue with Google</button>
+  </section>
   <div id="panel" hidden>
-    <button id="logout" type="button">Log out</button>
-    <form id="photo">
+    <section class="card">
+      <p id="identity"></p>
+      <button id="logout">Sign out</button>
+    </section>
+    <form class="card" id="photo">
       <h2>Profile photo</h2>
-      <label>Photo (JPEG, PNG or WebP)<input type="file" accept="image/jpeg,image/png,image/webp" required></label>
-      <button>Update photo</button>
+      <img id="preview" src="assets/images/profile.jpg" alt="Current profile photo">
+      <label>Choose a new image<input type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <button>Save profile photo</button>
     </form>
-    <form id="certificate">
+    <form class="card" id="certificate">
       <h2>Add certificate</h2>
-      <label>Title<input name="title" required></label>
-      <label>Issuer<input name="issuer" required></label>
-      <label>Date<input name="date" placeholder="Dec 2026" required></label>
-      <label>Category<select name="category"><option value="embedded">Embedded &amp; Electronics</option><option value="programming">Programming &amp; DB</option><option value="ai">AI &amp; Data</option><option value="cloud">Cloud &amp; Security</option></select></label>
-      <label>Certificate PDF<input name="pdf" type="file" accept="application/pdf" required></label>
-      <label>Preview image (optional)<input name="thumb" type="file" accept="image/jpeg,image/png"></label>
+      <label>Title<input name="title" required maxlength="150"></label>
+      <label>Issuer<input name="issuer" required maxlength="100"></label>
+      <label>Date<input name="date" required maxlength="40"></label>
+      <label>Category<select name="category"><option value="embedded">Embedded &amp; Electronics</option><option value="programming">Programming</option><option value="ai">AI &amp; Data</option><option value="cloud">Cloud &amp; Security</option></select></label>
+      <label>Certificate image<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
       <button>Publish certificate</button>
     </form>
-    <form id="upload">
-      <h2>Upload a file</h2>
-      <label>File<input type="file" required></label>
-      <label>Destination name<input name="name" placeholder="project-notes.pdf" required pattern="[a-zA-Z0-9._-]+"></label>
-      <button>Upload to assets/uploads</button>
+    <form class="card" id="resume">
+      <h2>Résumé link</h2>
+      <label>Google Drive link<input name="url" type="url" required placeholder="https://drive.google.com/file/d/…/view"></label>
+      <button>Save link</button>
     </form>
   </div>
   <p id="status" role="status" aria-live="polite"></p>
 </main>
-<script type="module" src="admin.js"></script>
+<script type="module" src="admin.js?v=google-owner-1"></script>
 </body>
 </html>
