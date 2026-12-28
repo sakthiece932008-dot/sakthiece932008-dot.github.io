@@ -43,7 +43,8 @@ async function initialize() {
     $('#login').hidden = true;
     try {
       const settings = await fs.getDoc(fs.doc(db, 'site', 'settings'));
-      if (settings.data()?.photo) $('#preview').src = settings.data().photo;
+      $('#preview').src = settings.data()?.photo || 'assets/images/profile.jpg';
+      $('#preview').hidden = false;
       if (settings.data()?.resumeUrl) $('#resume').elements.url.value = settings.data().resumeUrl;
     } catch (error) { status(error.message); }
   });
