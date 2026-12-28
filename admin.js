@@ -25,6 +25,7 @@ async function initialize() {
   firestore = fs;
   const instance = app.initializeApp(CONFIG.firebase);
   auth = au.getAuth(instance);
+  await au.setPersistence(auth, au.inMemoryPersistence);
   db = fs.getFirestore(instance);
   au.onAuthStateChanged(auth, async (user) => {
     $('#panel').hidden = true;
@@ -50,7 +51,7 @@ async function initialize() {
 $('#google').onclick = async () => {
   try {
     const provider = new firebaseAuth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
+    provider.setCustomParameters({ login_hint: CONFIG.adminEmail });
     await firebaseAuth.signInWithPopup(auth, provider);
     status('');
   } catch (error) { status(error.message); }
