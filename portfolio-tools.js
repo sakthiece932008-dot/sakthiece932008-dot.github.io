@@ -1,3 +1,4 @@
+import { setupPhotoCrop } from './photo-crop.js';
 import { CONFIG } from './config.js';
 
 const base = 'https://www.gstatic.com/firebasejs/10.14.1';
@@ -126,7 +127,7 @@ export function setupEditor(db, fs, isOwner) {
     } catch (error) { $('#status').textContent = error.message; }
     finally { button.disabled = false; }
   };
-  setupCrop(isOwner);
+  setupPhotoCrop(isOwner);
   const resume = element('section');
   resume.className = 'card';
   resume.innerHTML = '<h2>Upload résumé PDF</h2><input id="resume-file" type="file" accept="application/pdf"><button id="resume-upload" type="button">Publish résumé</button>';
@@ -141,61 +142,6 @@ export function setupEditor(db, fs, isOwner) {
       $('#status').textContent = 'Résumé published.';
     } catch (error) { $('#status').textContent = error.message; }
   };
-}
-
-function setupCrop(isOwner) {
-  const form = $('#photo');
-  const canvas = element('canvas');
-  canvas.width = canvas.height = 600;
-  canvas.style.cssText = 'width:240px;height:240px;border-radius:50%;display:block';
-  const controls = element('div');
-  controls.innerHTML = `<label>Zoom<input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
-    <label>Horizontal position<input id="crop-x" type="range" min="-100" max="100" value="0"></label>
-    <label>Vertical position<input id="crop-y" type="range" min="-100" max="100" value="0"></label>
-    <button id="rotate" type="button">Rotate 90°</button>`;
-  form.querySelector('#preview').after(canvas, controls);
-  let image, angle = 0;
-  const draw = () => {
-    if (!image) return;
-    const context = canvas.getContext('2d');
-    const rotated = angle % 180 !== 0;
-    const width = rotated ? image.height : image.width;
-    const height = rotated ? image.width : image.height;
-    const scale = Math.max(600 / width, 600 / height) * Number($('#zoom').value);
-    const dx = (width * scale - 600) / 2 * Number($('#crop-x').value) / 100;
-    const dy = (height * scale - 600) / 2 * Number($('#crop-y').value) / 100;
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.clearRect(0, 0, 600, 600);
-    context.translate(300 - dx, 300 - dy);
-    context.rotate(angle * Math.PI / 180);
-    context.drawImage(image, -image.width * scale / 2, -image.height * scale / 2, image.width * scale, image.height * scale);
-  };
-  form.querySelector('input[type=file]').addEventListener('change', async (event) => {
-    if (!event.target.files[0]) return;
-    image?.close();
-    image = await createImageBitmap(event.target.files[0]);
-    $('#preview').hidden = true;
-    angle = 0;
-    $('#zoom').value = 1;
-    $('#crop-x').value = $('#crop-y').value = 0;
-    draw();
-  });
-  controls.oninput = draw;
-  $('#rotate').onclick = () => { angle = (angle + 90) % 360; draw(); };
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (!image || !isOwner()) return;
-    try {
-      await window.saveCroppedPhoto(canvas.toDataURL('image/jpeg', .85));
-      $('#preview').src = canvas.toDataURL('image/jpeg', .85);
-      $('#preview').hidden = false;
-      $('#status').textContent = 'Profile photo saved.';
-      image.close();
-      image = null;
-      form.reset();
-    } catch (error) { $('#status').textContent = error.message; }
-  }, true);
 }
 
 export async function renderPortfolioTools() {
