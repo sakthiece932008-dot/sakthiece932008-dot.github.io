@@ -1,3 +1,4 @@
+import { setupEditor } from './portfolio-tools.js';
 import { CONFIG } from './config.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -36,6 +37,7 @@ async function initialize() {
       status('This Google account does not have owner access.');
       return;
     }
+    setupEditor(db, firestore, () => isOwner(auth.currentUser));
     $('#identity').textContent = 'Signed in as ' + user.email;
     $('#panel').hidden = false;
     $('#login').hidden = true;
