@@ -260,6 +260,11 @@ function shrink(file, max = 1000, q = 0.75) {
   renderCerts(); renderResume();
   await loadRemoteData();
   renderCerts(); renderResume(); applyPhoto(); renderSkills(); applyProjectVisibility();
-  refreshStaticPhoto();
+  await refreshStaticPhoto();
+  const profile = $('#profile-pic img');
+  if (profile) {
+    try { await profile.decode(); } catch (_) {}
+    profile.style.visibility = 'visible';
+  }
   loadRepos();
 })();
