@@ -22,6 +22,15 @@
     #preview { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #7dd3fc }
     #status { white-space: pre-wrap; overflow-wrap: anywhere }
     [hidden] { display: none !important }
+    body { background: radial-gradient(ellipse at 10% 0%,#543a71 0%,transparent 42%), radial-gradient(ellipse at 95% 25%,#184f62 0%,transparent 42%),#101827; }
+    main { max-width:850px }
+    h1 { background:linear-gradient(100deg,#f9a8d4,#c4b5fd,#7dd3fc); background-clip:text; color:transparent }
+    .card { background:linear-gradient(145deg,#202c43,#172235); border-color:#46516c; border-radius:24px }
+    button { background:linear-gradient(120deg,#c4b5fd,#7dd3fc); border-radius:999px; transition:transform .15s }
+    button:hover { transform:translateY(-1px) }
+    input:focus, select:focus, button:focus-visible { outline:2px solid #c4b5fd; outline-offset:2px }
+    #preview { border-color:#c4b5fd; box-shadow:0 0 22px #a78bfa44 }
+    #status:not(:empty) { background:#26344a; border-radius:14px; padding:14px }
   </style>
 </head>
 <body>
@@ -62,6 +71,6 @@
   </div>
   <p id="status" role="status" aria-live="polite"></p>
 </main>
-<script type="module" src="admin.js?v=editor-3"></script>
+<script type="module" src="admin.js?v=crop-4"></script>
 </body>
 </html>
