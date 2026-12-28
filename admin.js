@@ -1,4 +1,4 @@
-import { setupEditor } from './portfolio-tools.js?v=drag-1';
+import { setupEditor } from './portfolio-tools.js?v=experience-1';
 import { CONFIG } from './config.js';
 
 const $ = (selector) => document.querySelector(selector);
