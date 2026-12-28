@@ -1,5 +1,11 @@
 # Portfolio setup
 
+## Google owner login
+
+The separate `admin.html` page uses Firebase Google Authentication and Cloud Firestore. Configure a Firebase web app in `config.js`, enable Google in Authentication, and add `sakthiece932008-dot.github.io` to authorized domains. Create a Firestore database and publish the contents of `firestore.rules` in its Rules tab. The rules restrict writes to the verified Google account `sakthiece932008@gmail.com`.
+
+Photo and certificate changes are saved to Firestore and appear on the portfolio after refresh. They are not commits to GitHub. GitHub Pages hosts the site code. Firebase configuration and rules must be enabled for the live login to work.
+
 ## Everyday use (no login needed)
 - Photo: replace `assets/images/profile.jpg`
 - Certificates: add files to `assets/certificates/` + a line in `certificates.json` (or use the admin panel)
